@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <span class="badge">24x7 PLACEMENT COACH & DOUBT SOLVER</span>
+  <h2 style="margin:8px 0 6px;">AI Placement Mentor & Motivation Assistant</h2>
+  <p style="color:#94a3b8; font-size:14px; margin-bottom:14px;">Ask technical doubts (Java, Full-Stack, SQL), HR interview tips, or get a confidence boost!</p>
+  <div id="chatBox" class="chat-box">
+    <div class="msg-ai">👋 Hello! I am your AI Placement Mentor. Ask me about <strong>Java</strong>, <strong>Full-Stack</strong>, <strong>SQL</strong>, <strong>Resume/HR answers</strong>, or tell me if you feel nervous before interviews!</div>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <input type="text" id="userMsg" placeholder="Type your doubt or ask for interview motivation..." style="margin:0;" onkeypress="if(event.key==='Enter') sendMsg()">
+    <button type="button" class="btn" onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<script>
+async function sendMsg() {
+  const input = document.getElementById('userMsg');
+  const text = input.value.trim();
+  if (!text) return;
+  const chatBox = document.getElementById('chatBox');
+  chatBox.innerHTML += `<div class="msg-user">${text}</div>`;
+  input.value = '';
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  const res = await fetch('/api/mentor', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: text })
+  });
+  const data = await res.json();
+  chatBox.innerHTML += `<div class="msg-ai">🤖 ${data.reply}</div>`;
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-wrapper card">
+  <span class="badge">NEW STUDENT REGISTRATION</span>
+  <h2 style="margin: 10px 0 6px;">Create Your Placement Profile</h2>
+  <p style="color:#94a3b8; font-size:14px; margin-bottom:18px;">Set your academic level and target IT career track.</p>
+  <form method="POST">
+    <label>Full Name</label>
+    <input type="text" name="full_name" placeholder="e.g., Vinay Kumar" required>
+    <label>Username</label>
+    <input type="text" name="username" placeholder="Choose a unique username" required>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Create password (min 4 chars)" required>
+    <label>Degree / Course</label>
+    <select name="course">
+      <option value="BCA">BCA (Bachelor of Computer Applications)</option>
+      <option value="B.Tech CSE/IT">B.Tech CSE / IT</option>
+      <option value="MCA">MCA</option>
+      <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+    </select>
+    <label>Current Semester</label>
+    <select name="semester">
+      <option value="6th Semester">6th Semester (Final Year)</option>
+      <option value="5th Semester">5th Semester</option>
+      <option value="4th Semester">4th Semester</option>
+      <option value="Graduate / Fresher">Graduate / Fresher</option>
+    </select>
+    <label>College / University</label>
+    <input type="text" name="college" value="DCRUST - IITM Murthal" required>
+    <label>Target IT Job Role</label>
+    <select name="target_role">
+      <option value="Full-Stack Developer">Full-Stack Web Developer</option>
+      <option value="Java Software Developer">Java Software Developer</option>
+      <option value="Python Backend Developer">Python Backend Developer</option>
+      <option value="Frontend React/UI Developer">Frontend React/UI Developer</option>
+      <option value="AI & Software Engineer">AI & Software Engineer</option>
+    </select>
+    <button type="submit" class="btn" style="width:100%;">Register & Continue</button>
+  </form>
+</div>
+{% endblock %}

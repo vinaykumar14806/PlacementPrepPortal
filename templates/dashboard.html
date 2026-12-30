@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;">
+  <div>
+    <span class="badge">{{ user['course'] }} • {{ user['semester'] }}</span>
+    <h1 style="margin-top:8px; font-size:26px;">Welcome, {{ user['full_name'] }} 👋</h1>
+    <p style="color:#94a3b8; margin-top:4px;">{{ user['college'] }} | Target Role: <strong style="color:#a5b4fc;">{{ user['target_role'] }}</strong></p>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <a href="{{ url_for('practice') }}" class="btn">Start IT Mock Test</a>
+    <a href="{{ url_for('ai_mentor') }}" class="btn" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);">Ask AI Mentor</a>
+  </div>
+</div>
+
+<div class="grid-3" style="margin-bottom:22px;">
+  <div class="stat-box">
+    <p style="color:#94a3b8; font-size:13px;">MOCK TESTS COMPLETED</p>
+    <h3>{{ stats['tests'] }}</h3>
+  </div>
+  <div class="stat-box" style="border-left-color:#10b981;">
+    <p style="color:#94a3b8; font-size:13px;">OVERALL ACCURACY</p>
+    <h3 style="color:#34d399;">{{ accuracy }}%</h3>
+  </div>
+  <div class="stat-box" style="border-left-color:#f59e0b;">
+    <p style="color:#94a3b8; font-size:13px;">TOTAL SCORE POINTS</p>
+    <h3 style="color:#fbbf24;">{{ stats['pts'] }} / {{ stats['max_pts'] }}</h3>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-bottom:12px;">🎯 IT Placement Preparation Tracks</h3>
+    <p style="color:#94a3b8; font-size:14px; margin-bottom:14px;">Select any IT domain to test your interview readiness:</p>
+    {% for t in tracks %}
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #334155;">
+        <span style="font-weight:600;">{{ t }}</span>
+        <a href="{{ url_for('practice', track=t) }}" class="btn" style="padding:6px 14px; font-size:12px;">Practice</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px;">🎓 Update Academic & Career Profile</h3>
+    <form method="POST">
+      <label>Course / Degree</label>
+      <input type="text" name="course" value="{{ user['course'] }}" required>
+      <label>Semester</label>
+      <input type="text" name="semester" value="{{ user['semester'] }}" required>
+      <label>College / University</label>
+      <input type="text" name="college" value="{{ user['college'] }}" required>
+      <label>Target IT Job Role</label>
+      <input type="text" name="target_role" value="{{ user['target_role'] }}" required>
+      <button type="submit" class="btn">Save Profile Details</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:10px;">📊 Recent Mock Test Performance</h3>
+  {% if results %}
+    <table>
+      <thead>
+        <tr><th>IT Track</th><th>Score</th><th>Date & Time</th></tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          <tr>
+            <td>{{ r['track'] }}</td>
+            <td><strong style="color:#34d399;">{{ r['score'] }} / {{ r['total'] }}</strong></td>
+            <td style="color:#94a3b8;">{{ r['taken_at'] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="color:#94a3b8; font-size:14px;">No tests taken yet. Click "Start IT Mock Test" to begin!</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <span class="badge">SKILL ASSESSMENT MODULE</span>
+  <h2 style="margin-top:8px;">IT Placement Mock Test</h2>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+    {% for t in tracks %}
+      <a href="{{ url_for('practice', track=t) }}" class="btn" style="{% if t != selected_track %}background:#1e293b; border:1px solid #475569;{% endif %}">{{ t }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:16px; color:#a5b4fc;">Track: {{ selected_track }} (5 Questions)</h3>
+  <form method="POST">
+    <input type="hidden" name="track" value="{{ selected_track }}">
+    {% for q in questions %}
+      {% set q_idx = loop.index0 %}
+      <div style="margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #334155;">
+        <p style="font-weight:700; margin-bottom:10px;">Q{{ loop.index }}. {{ q['q'] }}</p>
+        {% for opt in q['options'] %}
+          <label class="quiz-option">
+            <input type="radio" name="q_{{ q_idx }}" value="{{ loop.index0 }}" required> {{ opt }}
+          </label>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn">Submit Test & Save Score</button>
+  </form>
+</div>
+{% endblock %}

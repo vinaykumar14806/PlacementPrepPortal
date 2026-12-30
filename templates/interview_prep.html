@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2">
+  <div class="card">
+    <span class="badge">NO-HESITATION PRACTICE ROOM</span>
+    <h2 style="margin:8px 0 8px;">Live Video & Mic Practice Room</h2>
+    <p style="color:#94a3b8; font-size:14px; margin-bottom:12px;">Turn on your camera & mic to practice answering interview questions out loud and build confidence.</p>
+    <video id="camPreview" autoplay muted playsinline></video>
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button type="button" class="btn" onclick="startCam()">Start Camera & Mic</button>
+      <button type="button" class="btn" style="background:#ef4444;" onclick="stopCam()">Stop Camera</button>
+    </div>
+    <p style="margin-top:12px; font-size:13px; color:#a5b4fc;"><strong>Practice Prompt:</strong> "Introduce yourself, your BCA projects, and why you want to join our IT team."</p>
+  </div>
+
+  <div class="card">
+    <span class="badge">TOP IT INTERVIEW Q&A BANK</span>
+    <h2 style="margin:8px 0 12px;">Most Asked Technical & HR Questions</h2>
+    {% for item in qa_list %}
+      <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #334155;">
+        <span class="badge" style="font-size:11px;">{{ item['role'] }}</span>
+        <p style="font-weight:700; margin:6px 0 4px;">{{ item['q'] }}</p>
+        <p style="color:#cbd5e1; font-size:14px; line-height:1.5;">{{ item['a'] }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+let streamRef = null;
+async function startCam() {
+  try {
+    streamRef = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    document.getElementById('camPreview').srcObject = streamRef;
+  } catch (err) {
+    alert("Camera/Mic permission required or webcam not connected.");
+  }
+}
+function stopCam() {
+  if (streamRef) {
+    streamRef.getTracks().forEach(t => t.stop());
+    document.getElementById('camPreview').srcObject = null;
+  }
+}
+</script>
+{% endblock %}
